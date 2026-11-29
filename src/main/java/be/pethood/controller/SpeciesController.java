@@ -113,6 +113,11 @@ public class SpeciesController {
             return "species/edit";
         }
 
+        // Le code doit être unique (colonne UNIQUE dans la base)
+        if (service.codeExists(species.getCode())) {
+            bindingResult.rejectValue("code", "duplicate", "Ce code existe déjà.");
+        }
+
         service.updateSpecies(species);
 
         // Retour à la fiche de l'espèce modifiée

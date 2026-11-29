@@ -43,6 +43,14 @@ public class SpeciesService {
     }
 
     /**
+     * Indique si une espèce utilise déjà ce code.
+     */
+    public boolean codeExists(String code) {
+        // findByCode renvoie null si aucune espèce n'a ce code
+        return repository.findByCode(code) != null;
+    }
+
+    /**
      * Enregistre une nouvelle espèce dans la base de données.
      */
     public void addSpecies(Species species) {
