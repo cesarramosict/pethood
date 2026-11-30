@@ -112,6 +112,9 @@ public class SpeciesController {
         // L'id vient de l'adresse : on le met dans l'objet
         species.setId(id);
 
+        // Le formulaire n'envoie pas le statut : on garde celui de la base
+        species.setActive(service.getSpecies(id).isActive());
+
         // S'il y a des erreurs, on réaffiche le formulaire avec les messages
         if (bindingResult.hasErrors()) {
             model.addAttribute("title", "Modifier une espèce");
