@@ -70,6 +70,11 @@ public class SpeciesController {
     @PostMapping("/species/create")
     public String store(@Valid @ModelAttribute("species") Species species,
                         BindingResult bindingResult, Model model) {
+        // Le code doit être unique (colonne UNIQUE dans la base)
+        if (service.codeExists(species.getCode())) {
+            bindingResult.rejectValue("code", "duplicate", "Ce code existe déjà.");
+        }
+
         // S'il y a des erreurs, on réaffiche le formulaire avec les messages
         if (bindingResult.hasErrors()) {
             model.addAttribute("title", "Ajouter une espèce");
@@ -111,11 +116,6 @@ public class SpeciesController {
         if (bindingResult.hasErrors()) {
             model.addAttribute("title", "Modifier une espèce");
             return "species/edit";
-        }
-
-        // Le code doit être unique (colonne UNIQUE dans la base)
-        if (service.codeExists(species.getCode())) {
-            bindingResult.rejectValue("code", "duplicate", "Ce code existe déjà.");
         }
 
         service.updateSpecies(species);
