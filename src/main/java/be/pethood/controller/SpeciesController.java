@@ -125,7 +125,13 @@ public class SpeciesController {
         species.setId(id);
 
         // Le formulaire n'envoie pas le statut : on garde celui de la base
-        species.setActive(service.getSpecies(id).isActive());
+        Species existing = service.getSpecies(id);
+
+        // L'espèce n'existe pas : on renvoie une erreur 404 au lieu d'une erreur 500
+        if (existing == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Espèce introuvable");
+        }
+        species.setActive(existing.isActive());
 
         // Le code doit être unique, sauf s'il s'agit du code de cette espèce
         if (service.codeUsedByOther(species.getCode(), id)) {
