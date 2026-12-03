@@ -4,6 +4,7 @@ import be.pethood.model.Species;
 import be.pethood.service.SpeciesService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -46,6 +48,11 @@ public class SpeciesController {
     @GetMapping("/species/{id}")
     public String show(@PathVariable Long id, Model model) {
         Species species = service.getSpecies(id);
+
+        // L'espèce n'existe pas : on renvoie une erreur 404 au lieu d'une erreur 500
+        if (species == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Espèce introuvable");
+        }
 
         // Données envoyées à la vue
         model.addAttribute("species", species);
@@ -94,6 +101,11 @@ public class SpeciesController {
     public String edit(@PathVariable Long id, Model model) {
         // On cherche l'espèce à modifier dans la base de données
         Species species = service.getSpecies(id);
+
+        // L'espèce n'existe pas : on renvoie une erreur 404 au lieu d'une erreur 500
+        if (species == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Espèce introuvable");
+        }
 
         // Le formulaire sera rempli avec les données de cette espèce
         model.addAttribute("species", species);
