@@ -77,4 +77,17 @@ public class SpeciesService {
             repository.save(species);
         }
     }
+
+    /**
+     * Réactive une espèce désactivée.
+     */
+    public void reactivateSpecies(Long id) {
+        Species species = getSpecies(id);
+
+        // On vérifie que l'espèce existe avant de la modifier
+        if (species != null) {
+            species.setActive(true);
+            repository.save(species);
+        }
+    }
 }
