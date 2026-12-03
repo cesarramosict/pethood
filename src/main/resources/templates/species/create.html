@@ -1,37 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title th:text="${title}">Ajouter une espèce</title>
-</head>
+<!-- En-tête commun (encodage, titre, Bootstrap) : voir fragments/layout.html -->
+<head th:replace="~{fragments/layout :: head(${title})}"></head>
 <body>
+
+<!-- Barre de navigation commune -->
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
 <h1 th:text="${title}">Ajouter une espèce</h1>
 
 <!-- Formulaire lié à l'objet "species" envoyé par le contrôleur -->
 <form th:action="@{/species/create}" th:object="${species}" method="post">
     <p>
-        <label for="code">Code</label>
-        <input type="text" id="code" th:field="*{code}">
-        <span th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
+        <label class="form-label" for="code">Code</label>
+        <input class="form-control" type="text" id="code" th:field="*{code}">
+        <span class="text-danger" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
     </p>
     <p>
-        <label for="nameFr">Nom en français</label>
-        <input type="text" id="nameFr" th:field="*{nameFr}">
-        <span th:if="${#fields.hasErrors('nameFr')}" th:errors="*{nameFr}"></span>
+        <label class="form-label" for="nameFr">Nom en français</label>
+        <input class="form-control" type="text" id="nameFr" th:field="*{nameFr}">
+        <span class="text-danger" th:if="${#fields.hasErrors('nameFr')}" th:errors="*{nameFr}"></span>
     </p>
     <p>
-        <label for="nameNl">Nom en néerlandais</label>
-        <input type="text" id="nameNl" th:field="*{nameNl}">
-        <span th:if="${#fields.hasErrors('nameNl')}" th:errors="*{nameNl}"></span>
+        <label class="form-label" for="nameNl">Nom en néerlandais</label>
+        <input class="form-control" type="text" id="nameNl" th:field="*{nameNl}">
+        <span class="text-danger" th:if="${#fields.hasErrors('nameNl')}" th:errors="*{nameNl}"></span>
     </p>
     <p>
-        <label for="nameEn">Nom en anglais</label>
-        <input type="text" id="nameEn" th:field="*{nameEn}">
-        <span th:if="${#fields.hasErrors('nameEn')}" th:errors="*{nameEn}"></span>
+        <label class="form-label" for="nameEn">Nom en anglais</label>
+        <input class="form-control" type="text" id="nameEn" th:field="*{nameEn}">
+        <span class="text-danger" th:if="${#fields.hasErrors('nameEn')}" th:errors="*{nameEn}"></span>
     </p>
-    <button type="submit">Enregistrer</button>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
 </form>
 
-<a th:href="@{/species}">Annuler</a>
+<a class="btn btn-link" th:href="@{/species}">Annuler</a>
+</main>
+
+<!-- Pied de page commun -->
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
