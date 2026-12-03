@@ -138,4 +138,14 @@ public class SpeciesController {
         return "redirect:/species";
     }
 
+    /**
+     * Réactive une espèce désactivée.
+     */
+    @PostMapping("/species/{id}/reactivate")
+    public String reactivate(@PathVariable Long id) {
+        service.reactivateSpecies(id);
+
+        // Retour à la fiche : l'espèce apparaît avec "Oui"
+        return "redirect:/species/" + id;
+    }
 }

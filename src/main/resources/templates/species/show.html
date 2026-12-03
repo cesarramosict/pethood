@@ -19,8 +19,13 @@
 <a th:href="@{/species/{id}/edit(id=${species.id})}">Modifier</a>
 
 <!-- Bouton de désactivation : un formulaire POST, car on modifie des données -->
-<form th:action="@{/species/{id}/deactivate(id=${species.id})}" method="post">
+<form th:action="@{/species/{id}/deactivate(id=${species.id})}" method="post" th:if="${species.active}">
     <button type="submit">Désactiver</button>
+</form>
+
+<!-- Bouton de réactivation : visible seulement si l'espèce est désactivée -->
+<form th:action="@{/species/{id}/reactivate(id=${species.id})}" method="post" th:unless="${species.active}">
+    <button type="submit">Réactiver</button>
 </form>
 
 <!-- Retour à la liste -->
