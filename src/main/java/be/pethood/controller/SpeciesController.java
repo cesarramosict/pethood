@@ -127,6 +127,11 @@ public class SpeciesController {
         // Le formulaire n'envoie pas le statut : on garde celui de la base
         species.setActive(service.getSpecies(id).isActive());
 
+        // Le code doit être unique, sauf s'il s'agit du code de cette espèce
+        if (service.codeUsedByOther(species.getCode(), id)) {
+            bindingResult.rejectValue("code", "duplicate", "Ce code existe déjà.");
+        }
+
         // S'il y a des erreurs, on réaffiche le formulaire avec les messages
         if (bindingResult.hasErrors()) {
             model.addAttribute("title", "Modifier une espèce");

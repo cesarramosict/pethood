@@ -51,6 +51,16 @@ public class SpeciesService {
     }
 
     /**
+     * Indique si une autre espèce que celle-ci utilise déjà ce code.
+     */
+    public boolean codeUsedByOther(String code, Long id) {
+        Species other = repository.findByCode(code);
+
+        // Le code est libre, ou c'est le code de cette même espèce
+        return other != null && !other.getId().equals(id);
+    }
+
+    /**
      * Enregistre une nouvelle espèce dans la base de données.
      */
     public void addSpecies(Species species) {
