@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title th:text="${title}">Espèce</title>
-</head>
+<!-- En-tête commun (encodage, titre, Bootstrap) : voir fragments/layout.html -->
+<head th:replace="~{fragments/layout :: head(${title})}"></head>
 <body>
+<!-- Barre de navigation commune -->
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
 <h1 th:text="${species.nameFr}">Nom de l'espèce</h1>
 
 <!-- Détail de l'espèce -->
@@ -16,19 +18,23 @@
 </ul>
 
 <!-- Lien vers le formulaire de modification -->
-<a th:href="@{/species/{id}/edit(id=${species.id})}">Modifier</a>
+<a class="btn btn-primary" th:href="@{/species/{id}/edit(id=${species.id})}">Modifier</a>
 
 <!-- Bouton de désactivation : un formulaire POST, car on modifie des données -->
-<form th:action="@{/species/{id}/deactivate(id=${species.id})}" method="post" th:if="${species.active}">
-    <button type="submit">Désactiver</button>
+<form class="d-inline" th:action="@{/species/{id}/deactivate(id=${species.id})}" method="post" th:if="${species.active}">
+    <button class="btn btn-outline-danger" type="submit">Désactiver</button>
 </form>
 
 <!-- Bouton de réactivation : visible seulement si l'espèce est désactivée -->
-<form th:action="@{/species/{id}/reactivate(id=${species.id})}" method="post" th:unless="${species.active}">
-    <button type="submit">Réactiver</button>
+<form class="d-inline" th:action="@{/species/{id}/reactivate(id=${species.id})}" method="post" th:unless="${species.active}">
+    <button class="btn btn-success" type="submit">Réactiver</button>
 </form>
 
 <!-- Retour à la liste -->
-<a th:href="@{/species}">Retour à la liste</a>
+<a class="btn btn-link" th:href="@{/species}">Retour à la liste</a>
+</main>
+
+<!-- Pied de page commun -->
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
