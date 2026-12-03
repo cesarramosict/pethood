@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <!-- Le titre vient du contrôleur -->
-    <title th:text="${title}">Espèces</title>
-</head>
+<!-- En-tête commun (encodage, titre, Bootstrap) : voir fragments/layout.html -->
+<head th:replace="~{fragments/layout :: head(${title})}"></head>
 <body>
-<h1 th:text="${title}">Liste des espèces</h1>
-<a th:href="@{/species/create}">Ajouter une espèce</a>
+<!-- Barre de navigation commune -->
+<header th:replace="~{fragments/layout :: header}"></header>
 
-<table>
+<main class="container">
+<h1 th:text="${title}">Liste des espèces</h1>
+<a class="btn btn-primary mb-3" th:href="@{/species/create}">Ajouter une espèce</a>
+
+<table class="table table-striped table-hover">
     <thead>
     <tr>
         <th>Code</th>
@@ -30,5 +31,10 @@
     </tr>
     </tbody>
 </table>
+
+</main>
+
+<!-- Pied de page commun -->
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

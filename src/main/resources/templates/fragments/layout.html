@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<!-- En-tête HTML commun à toutes les pages : encodage, titre et Bootstrap -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | PetHood'">PetHood</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+</head>
+
+<body>
+
+<!-- Barre de navigation commune -->
+<header th:fragment="header">
+    <nav class="navbar bg-body-tertiary mb-4">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/species}">PetHood Administration</a>
+            <a class="nav-link" th:href="@{/species}">Espèces</a>
+        </div>
+    </nav>
+</header>
+
+<!-- Pied de page commun -->
+<footer th:fragment="footer" class="container py-4 text-center text-muted">
+    <small>PetHood, le réseau des voisins à quatre pattes</small>
+</footer>
+
+</body>
+</html>
