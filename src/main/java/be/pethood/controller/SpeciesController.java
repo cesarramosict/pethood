@@ -162,7 +162,10 @@ public class SpeciesController {
      */
     @PostMapping("/species/{id}/deactivate")
     public String deactivate(@PathVariable Long id) {
-        service.deactivateSpecies(id);
+        // false : aucune espèce avec cet id, on renvoie une erreur 404
+        if (!service.deactivateSpecies(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Espèce introuvable");
+        }
 
         // Retour à la liste : l'espèce apparaît avec "Non" dans la colonne Active
         return "redirect:/species";
@@ -173,7 +176,10 @@ public class SpeciesController {
      */
     @PostMapping("/species/{id}/reactivate")
     public String reactivate(@PathVariable Long id) {
-        service.reactivateSpecies(id);
+        // false : aucune espèce avec cet id, on renvoie une erreur 404
+        if (!service.reactivateSpecies(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Espèce introuvable");
+        }
 
         // Retour à la fiche : l'espèce apparaît avec "Oui"
         return "redirect:/species/" + id;
