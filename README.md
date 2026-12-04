@@ -12,14 +12,19 @@
 ```
 src/main/java/be/pethood
 ├── PethoodApplication.java     point d'entrée
-├── HomeController.java         page d'accueil
+├── controller/                 contrôleurs web (accueil, espèces)
 ├── model/                      entités JPA (Species...)
 ├── repository/                 accès aux données
 └── service/                    règles métier
 
 src/main/resources
 ├── application.properties      configuration
-└── db/migration/               scripts Flyway (V1, V2, V3...)
+├── db/migration/               scripts Flyway (V1, V2, V3...)
+└── templates/                  vues Thymeleaf
+    ├── fragments/              mise en page commune (en-tête, pied de page)
+    ├── species/                pages d'administration des espèces
+    └── error/                  page d'erreur 404
+    
 ```
 
 ---
