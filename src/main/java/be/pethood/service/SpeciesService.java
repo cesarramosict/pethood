@@ -5,7 +5,6 @@ import be.pethood.repository.SpeciesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,9 +23,8 @@ public class SpeciesService {
      * Retourne toutes les espèces de la base de données.
      */
     public List<Species> getAllSpecies() {
-        List<Species> species = new ArrayList<>();
-        repository.findAll().forEach(species::add);
-        return species;
+        // Le repository renvoie déjà une List triée par code
+        return repository.findAllByOrderByCodeAsc();
     }
 
     /**

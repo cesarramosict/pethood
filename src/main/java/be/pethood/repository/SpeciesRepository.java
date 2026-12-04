@@ -16,4 +16,7 @@ public interface SpeciesRepository extends CrudRepository<Species, Long> {
 
     // Toutes les espèces actives
     List<Species> findByActiveTrue();
+
+    // Toutes les espèces, triées par code (ordre alphabétique)
+    List<Species> findAllByOrderByCodeAsc();
 }
