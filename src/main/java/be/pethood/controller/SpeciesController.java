@@ -8,10 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -27,6 +25,15 @@ public class SpeciesController {
     // Spring injecte automatiquement le service
     @Autowired
     private SpeciesService service;
+
+    /**
+     * Limite les champs que les formulaires peuvent remplir.
+     * L'id et le statut ne viennent jamais du formulaire (protection contre le « mass assignment »).
+     */
+    @InitBinder
+    public void initBinder(WebDataBinder binder) {
+        binder.setAllowedFields("code", "nameFr", "nameNl", "nameEn");
+    }
 
     /**
      * Affiche la liste des espèces.
