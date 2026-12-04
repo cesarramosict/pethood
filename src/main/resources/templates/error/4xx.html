@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<!-- Page affichée par Spring Boot pour les autres erreurs 4xx (ex. 400 : requête invalide) -->
+<!-- Aucun détail technique n'est affiché, pour ne rien révéler à un attaquant -->
+<head th:replace="~{fragments/layout :: head('Requête invalide')}"></head>
+<body>
+<!-- Barre de navigation commune -->
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <h1>Requête invalide</h1>
+    <p>La demande envoyée n'a pas pu être traitée.</p>
+    <a class="btn btn-primary" th:href="@{/species}">Retour à la liste des espèces</a>
+</main>
+
+<!-- Pied de page commun -->
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
