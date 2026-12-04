@@ -78,26 +78,32 @@ public class SpeciesService {
     /**
      * Désactive une espèce (suppression logique) : elle reste dans la base.
      */
-    public void deactivateSpecies(Long id) {
+    public boolean deactivateSpecies(Long id) {
         Species species = getSpecies(id);
 
         // On vérifie que l'espèce existe avant de la modifier
         if (species != null) {
             species.setActive(false);
             repository.save(species);
+            return true;
         }
+        // Aucune espèce avec cet id
+        return false;
     }
 
     /**
      * Réactive une espèce désactivée.
      */
-    public void reactivateSpecies(Long id) {
+    public boolean reactivateSpecies(Long id) {
         Species species = getSpecies(id);
 
         // On vérifie que l'espèce existe avant de la modifier
         if (species != null) {
             species.setActive(true);
             repository.save(species);
+            return true;
         }
+        // Aucune espèce avec cet id
+        return false;
     }
 }
