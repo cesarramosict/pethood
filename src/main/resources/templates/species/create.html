@@ -14,22 +14,22 @@
 <form th:action="@{/species/create}" th:object="${species}" method="post">
     <p>
         <label class="form-label" for="code">Code</label>
-        <input class="form-control" type="text" id="code" th:field="*{code}">
+        <input class="form-control" type="text" id="code" th:field="*{code}" required maxlength="30">
         <span class="text-danger" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
     </p>
     <p>
         <label class="form-label" for="nameFr">Nom en français</label>
-        <input class="form-control" type="text" id="nameFr" th:field="*{nameFr}">
+        <input class="form-control" type="text" id="nameFr" th:field="*{nameFr}" required maxlength="60">
         <span class="text-danger" th:if="${#fields.hasErrors('nameFr')}" th:errors="*{nameFr}"></span>
     </p>
     <p>
         <label class="form-label" for="nameNl">Nom en néerlandais</label>
-        <input class="form-control" type="text" id="nameNl" th:field="*{nameNl}">
+        <input class="form-control" type="text" id="nameNl" th:field="*{nameNl}" required maxlength="60">
         <span class="text-danger" th:if="${#fields.hasErrors('nameNl')}" th:errors="*{nameNl}"></span>
     </p>
     <p>
         <label class="form-label" for="nameEn">Nom en anglais</label>
-        <input class="form-control" type="text" id="nameEn" th:field="*{nameEn}">
+        <input class="form-control" type="text" id="nameEn" th:field="*{nameEn}" required maxlength="60">
         <span class="text-danger" th:if="${#fields.hasErrors('nameEn')}" th:errors="*{nameEn}"></span>
     </p>
     <button class="btn btn-primary" type="submit">Enregistrer</button>
