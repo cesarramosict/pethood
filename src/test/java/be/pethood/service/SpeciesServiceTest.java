@@ -8,8 +8,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
 
 /**
@@ -39,5 +41,22 @@ class SpeciesServiceTest {
 
         // Vérification : le service renvoie la liste du repository
         assertEquals(list, result);
+
+    }
+
+    /**
+     * getSpecies() renvoie null quand l'id n'existe pas.
+     */
+    @Test
+    void getSpecies_unknownId_returnsNull() {
+        // Préparation : le faux repository ne trouve rien pour l'id 99
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+
+        // Action
+        SpeciesService service = new SpeciesService(repository);
+        Species result = service.getSpecies(99L);
+
+        // Vérification : aucune espèce
+        assertNull(result);
     }
 }
