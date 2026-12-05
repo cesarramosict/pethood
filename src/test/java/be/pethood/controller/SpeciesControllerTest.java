@@ -7,6 +7,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
@@ -37,6 +38,19 @@ class SpeciesControllerTest {
                 // Vérification : réponse 200 (OK) et bon template
                 .andExpect(status().isOk())
                 .andExpect(view().name("species/index"));
+    }
+
+    /**
+     * Une espèce inexistante renvoie une erreur 404.
+     */
+    @Test
+    void show_unknownId_returns404() throws Exception {
+        // Préparation : le faux service ne trouve aucune espèce avec l'id 99
+        when(service.getSpecies(99L)).thenReturn(null);
+
+        // Action et vérification : réponse 404 (Not Found)
+        mockMvc.perform(get("/species/99"))
+                .andExpect(status().isNotFound());
     }
 }
 
