@@ -114,4 +114,20 @@ class SpeciesServiceTest {
         assertTrue(result);
         assertFalse(dog.isActive());
     }
+
+    /**
+     * deactivateSpecies() renvoie false quand l'id n'existe pas.
+     */
+    @Test
+    void deactivateSpecies_unknownId_returnsFalse() {
+        // Préparation : aucune espèce avec l'id 99
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+
+        // Action
+        SpeciesService service = new SpeciesService(repository);
+        boolean result = service.deactivateSpecies(99L);
+
+        // Vérification : échec signalé au contrôleur
+        assertFalse(result);
+    }
 }
