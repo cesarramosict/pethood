@@ -10,8 +10,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
 /**
@@ -58,5 +57,22 @@ class SpeciesServiceTest {
 
         // Vérification : aucune espèce
         assertNull(result);
+    }
+
+    /**
+     * codeExists() indique si une espèce utilise déjà ce code.
+     */
+    @Test
+    void codeExists_knownAndUnknownCode() {
+        // Préparation : "dog" existe, "unicorn" n'existe pas
+        when(repository.findByCode("dog")).thenReturn(new Species());
+        when(repository.findByCode("unicorn")).thenReturn(null);
+
+        // Action
+        SpeciesService service = new SpeciesService(repository);
+
+        // Vérification
+        assertTrue(service.codeExists("dog"));
+        assertFalse(service.codeExists("unicorn"));
     }
 }
