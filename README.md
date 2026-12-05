@@ -23,10 +23,9 @@ src/main/resources
 └── templates/                  vues Thymeleaf
     ├── fragments/              mise en page commune (en-tête, pied de page)
     ├── species/                pages d'administration des espèces
-    └── error/                  page d'erreur 404
+    └── error/                  pages d'erreur (404, autres 4xx, 5xx)
     
 ```
-
 ---
 
 ##  Conventions
