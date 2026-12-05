@@ -3,7 +3,6 @@ package be.pethood.controller;
 import be.pethood.model.Species;
 import be.pethood.service.SpeciesService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,9 +21,15 @@ import java.util.List;
 @Controller
 public class SpeciesController {
 
-    // Spring injecte automatiquement le service
-    @Autowired
-    private SpeciesService service;
+    // Le service est fourni par Spring au constructeur
+    private final SpeciesService service;
+
+    /**
+     * Spring appelle ce constructeur et lui fournit le service.
+     */
+    public SpeciesController(SpeciesService service) {
+        this.service = service;
+    }
 
     /**
      * Limite les champs que les formulaires peuvent remplir.
