@@ -130,4 +130,23 @@ class SpeciesServiceTest {
         // Vérification : échec signalé au contrôleur
         assertFalse(result);
     }
+
+    /**
+     * reactivateSpecies() réactive une espèce désactivée.
+     */
+    @Test
+    void reactivateSpecies_existing_setsActive() {
+        // Préparation : l'espèce d'id 1 existe et est désactivée
+        Species dog = new Species();
+        dog.setActive(false);
+        when(repository.findById(1L)).thenReturn(Optional.of(dog));
+
+        // Action
+        SpeciesService service = new SpeciesService(repository);
+        boolean result = service.reactivateSpecies(1L);
+
+        // Vérification : succès et espèce de nouveau active
+        assertTrue(result);
+        assertTrue(dog.isActive());
+    }
 }
