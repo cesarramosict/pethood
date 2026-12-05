@@ -75,4 +75,25 @@ class SpeciesServiceTest {
         assertTrue(service.codeExists("dog"));
         assertFalse(service.codeExists("unicorn"));
     }
+
+    /**
+     * codeUsedByOther() refuse un code seulement s'il appartient à une autre espèce.
+     */
+    @Test
+    void codeUsedByOther_sameOtherAndUnknown() {
+        // Préparation : le code "dog" appartient à l'espèce d'id 1
+        Species dog = new Species();
+        dog.setId(1L);
+        when(repository.findByCode("dog")).thenReturn(dog);
+        when(repository.findByCode("unicorn")).thenReturn(null);
+
+        SpeciesService service = new SpeciesService(repository);
+
+        // Même espèce : le code est le sien, il est accepté
+        assertFalse(service.codeUsedByOther("dog", 1L));
+        // Autre espèce : le code est déjà pris
+        assertTrue(service.codeUsedByOther("dog", 2L));
+        // Code inconnu : il est libre
+        assertFalse(service.codeUsedByOther("unicorn", 2L));
+    }
 }
