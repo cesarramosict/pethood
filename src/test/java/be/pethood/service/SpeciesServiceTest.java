@@ -96,4 +96,22 @@ class SpeciesServiceTest {
         // Code inconnu : il est libre
         assertFalse(service.codeUsedByOther("unicorn", 2L));
     }
+
+    /**
+     * deactivateSpecies() désactive une espèce existante.
+     */
+    @Test
+    void deactivateSpecies_existing_setsInactive() {
+        // Préparation : l'espèce d'id 1 existe et est active
+        Species dog = new Species();
+        when(repository.findById(1L)).thenReturn(Optional.of(dog));
+
+        // Action
+        SpeciesService service = new SpeciesService(repository);
+        boolean result = service.deactivateSpecies(1L);
+
+        // Vérification : succès et espèce désactivée
+        assertTrue(result);
+        assertFalse(dog.isActive());
+    }
 }
