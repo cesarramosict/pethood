@@ -2,7 +2,6 @@ package be.pethood.service;
 
 import be.pethood.model.Species;
 import be.pethood.repository.SpeciesRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,9 +14,15 @@ import java.util.List;
 @Service
 public class SpeciesService {
 
-    // Spring injecte automatiquement le repository
-    @Autowired
-    private SpeciesRepository repository;
+    // Le repository est fourni par Spring au constructeur
+    private final SpeciesRepository repository;
+
+    /**
+     * Spring appelle ce constructeur et lui fournit le repository.
+     */
+    public SpeciesService(SpeciesRepository repository) {
+        this.repository = repository;
+    }
 
     /**
      * Retourne toutes les espèces de la base de données.
